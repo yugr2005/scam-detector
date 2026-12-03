@@ -20,6 +20,9 @@ by simple disguise tricks like "upd@te" or "cl1ck".
 3. Create a file called `.env` in the main folder with your Gemini API key:
    GEMINI_API_KEY=your_key_here
 
+4. Download the datasets (saved into data/raw/):
+   python src/download_data.py
+
 ## Project structure
 
 - data/raw/ – original datasets (downloaded by our script, not uploaded to GitHub)
