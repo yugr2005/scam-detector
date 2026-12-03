@@ -1,0 +1,18 @@
+# python virtual environment (recreate with: pip install -r requirements.txt)
+venv/
+
+# secrets - our API key lives here, never upload this
+.env
+
+# raw datasets - downloaded by our script, too big / not ours to re-upload
+data/raw/
+
+# generated database - rebuilt by running our pipeline
+data/processed/*.db
+
+# python junk
+__pycache__/
+*.pyc
+
+# mac junk
+.DS_Store

@@ -1,0 +1,19 @@
+# data handling
+pandas
+numpy
+
+# machine learning
+scikit-learn
+
+# charts
+matplotlib
+
+# downloading the datasets
+requests
+
+# gemini api (for generating legit test messages) + reading the .env file
+google-genai
+python-dotenv
+
+# web app
+streamlit
