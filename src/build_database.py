@@ -51,8 +51,32 @@ def load_uci(conn):
     uci.to_sql("raw_messages", conn, if_exists="append", index=False)
     print(f"loaded {len(uci)} UCI messages")
 
+def load_imc(conn):
+    imc = pd.read_csv("data/raw/imc25_smishing.csv", encoding_errors="replace")
+
+    # dropping any rows with no message
+    before = len(imc)
+    imc = imc.dropna(subset=["text"])
+    print(f"dropped {before - len(imc)} IMC rows with no text")
+
+    # build a new dataframe with only the columns our table needs
+    imc_table = pd.DataFrame({
+        "text": imc["text"],
+        "label": 1,                          # every message in this dataset is a scam
+        "original_label": imc["scam_type"],
+        "source": "imc_2025",
+        "era": "modern",
+        "language": imc["language"],
+        "scam_type": imc["scam_type"],
+        "report_date": imc["time"],
+    })
+
+    imc_table.to_sql("raw_messages", conn, if_exists="append", index=False)
+    print(f"loaded {len(imc_table)} IMC messages")
+
 if __name__ == "__main__":
     conn = sqlite3.connect(DB_PATH)
     create_table(conn)
     load_uci(conn)
+    load_imc(conn)
     conn.close()
