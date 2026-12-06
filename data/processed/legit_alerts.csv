@@ -1,0 +1,200 @@
+category,text,model
+bank or credit card purchase alerts,"CHASE: Alert! We detected a $45.92 purchase at TARGET on 10/12. If this was you, ignore. Not you? Call 1-800-935-9935.",gemini-3.5-flash-lite
+bank or credit card purchase alerts,Wells Fargo: Your card ending in 4091 was used for $12.50 at STARBUCKS on 10/14 at 8:15 AM.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,BofA Fraud Dept: Did you spend $312.45 at BEST BUY on 10/13? Reply YES or NO.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Citi Alert: Card ending 8812 charged $8.99 for NETFLIX on 10/15.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,"Discover: $1,250.00 purchase made at APPLE.COM using card *6712 on 10/10. Questions? Call 1-800-347-2683.",gemini-3.5-flash-lite
+bank or credit card purchase alerts,Capital One: We noticed a $5.20 transaction at 7-ELEVEN on Oct 11.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,"U.S. Bank: Purchase alert: $78.33 at SHELL OIL on 10/14. If unauthorized, visit usbank.com/security.",gemini-3.5-flash-lite
+bank or credit card purchase alerts,"PNC Bank: Warning: $450.00 ATM withdrawal attempted in MIAMI, FL on 10/12. Call 1-888-762-2265 if this wasn't you.",gemini-3.5-flash-lite
+bank or credit card purchase alerts,"American Express: Your Amex ending in 2005 was charged $1,420.00 at EXPEDIA.COM on 10/15.",gemini-3.5-flash-lite
+bank or credit card purchase alerts,TD Bank: $14.22 spent at WALGREENS on 10/13.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Ally Bank: Alert: Card *9921 used for $62.10 at WHOLE FOODS on Oct 14.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,SunTrust/Truist: $215.00 transaction at HOME DEPOT on 10/11. Text STOP to opt out of alerts.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Navy Federal: NFMCU Alert: $34.50 authorized at CHIPOTLE on 10/15.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Fifth Third Bank: Card ending 3319 charged $112.80 at KOHLS on 10/12.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,USAA: Fraud Alert: A charge of $89.00 at EXXON was declined. Call 1-800-531-8722.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Citizens Bank: $4.15 purchase at Dunkin Donuts on 10/16.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,KeyBank: Alert: $650.00 cash advance on card ending 5543 on 10/10.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Regions Bank: We stopped a suspicious charge of $320.00 at TARGET. Verify at regions.com/verify.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,Barclays: Your card was used for $29.99 at SPOTIFY on Oct 15.,gemini-3.5-flash-lite
+bank or credit card purchase alerts,HSBC: Transaction notice: $156.40 at MACEYS on 10/13. Call 1-800-975-4722 for help.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"CHASE: Did you attempt a $45.00 purchase at TARGET on 10/24? If yes, reply Y. If no, call 1-800-555-0143 immediately.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"CITIBANK Fraud Dept: We blocked a charge of $312.50 at BEST BUY on Nov 12. Was this you? Reply 1 for Yes, 2 for No.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,Wells Fargo Alert: Did you spend $14.23 at STARBUCKS today? Reply YES or NO. For details visitwf.com/fraud/alert,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"BofA Fraud Alert: Unusual activity detected. $1,250.00 at APPLE.COM on 11/18. If authorized, do nothing. If not, call 888-555-0199.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,USAA: Fraud alert. Did you make a POS transaction of $89.99 at SHELL OIL on 10/19? Reply YES/NO.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"PNC Bank: We noticed a pending charge of $540.00 from EXPEDIA. Was this you? Reply 1 to confirm, 2 to report fraud.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,Discover: Alert ID 8492: Did you swipe for $210.45 at WALMART on 11/05? Reply 1=Yes 2=No or call 1-800-347-3083.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"Capital One: Suspicious charge of $1,899.00 at MICROSOFT on 11/20. Did you authorize this? Reply YES or NO.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"U.S. Bank Fraud: $67.50 at UBER TECHNOLOGIES on 10/30. If you did not make this charge, call 800-236-3838.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,TD Bank: Did you use your card for $128.00 at THE HOME DEPOT on 11/15? Reply YES or NO.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,American Express: Fraud warning: A charge of $450.00 at LULULEMON was declined. Call 1-800-528-2122 if you did not attempt this.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,Navy Federal: Alert: We blocked a $32.00 charge at CHIPOTLE on 11/14. Was this you? Reply YES or NO.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"Truist Fraud Dept: Did you authorize $2,300.00 at TICKETMASTER on 10/22? Reply 1 for Yes, 2 to block card.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"Fifth Third Bank: Suspicious transaction alert. $15.00 at SPOTIFY on 11/01. Reply YES if authorized, NO to report.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,Regions Bank: Did you make a purchase of $340.22 at STATOIL on 11/11? Reply YES or NO.,gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"KeyBank: Fraud Alert: $890.00 charge at MACYS.COM pending. To approve or deny, please call 1-800-539-2968.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"Ally Bank: We noticed a $75.00 charge at EXXON on 11/17. If you did not make this, call us at 1-877-247-2559.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"Citizens Bank: Did you spend $1,100.00 at BEST BUY on 10/28? Reply 1 for Yes, 2 for No.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,"SunTrust Alert: $450.00 charge at LOWES on 11/09. If authorized, reply OK. If fraudulent, call 800-634-8390.",gemini-3.5-flash-lite
+real fraud alerts from a bank asking the customer to confirm a transaction,HSBC: Fraud Alert: Transaction of $215.00 at AMAZON.COM on 11/19. Was this you? Reply YES or NO.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",USPS: Your package with tracking #9400111899562547831204 is out for delivery today by 5 PM.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",UPS: Update: Your package is now scheduled for delivery tomorrow between 1:15 PM and 5:15 PM. Track at https://ups.com/trac/9203948,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",Amazon: Your order #112-9834721-8374201 has shipped and will arrive Saturday by 10pm. Track package: https://amzn.to/3xY7kL,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",FedEx: Delivery exception: Incorrect address provided. Please update your delivery instructions at fedex.com/track/7489 or call 1-800-463-3339.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",USPS Notice: We attempted to deliver your item at 2:14 PM today. Schedule redelivery at https://tools.usps.com/redelivery or pick up at the main post office.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",UPS: Your package was delivered to the front door at 4:32 PM. View photo and details: https://www.ups.com/proof?id=837281,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",Amazon: Driver is 5 stops away with your delivery today. Track live on a map: https://amzn.to/livemap/928,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon","FedEx: Your shipment weighing 4.2 lbs is on the way and arriving Thursday, Oct 24.",gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon","USPS: A shipping label has been created. The US Postal Service awaiting the item at our distribution center in Austin, TX.",gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",UPS My Choice: Good news! Your delivery from TARGET has been redirected to your preferred UPS Access Point location. Details: https://ups.com/ap/938,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",Amazon: Your package has been handed to a neighbor as requested. Thanks for shopping with Amazon!,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",FedEx: Your package requires a direct signature upon delivery tomorrow. Manage delivery preferences at fedex.com/manage,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",USPS: Your priority mail envelope from IRS has been delivered to your mailbox.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",UPS: Delay in transit due to severe weather conditions. New delivery date: Monday. Check status: https://ups.com/track/weather,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",Amazon: Your scheduled delivery has been delayed. We are working to get it to you as soon as possible. New estimate: Tomorrow by 8pm.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon","FedEx: Shipment status update: Your package departed the FedEx hub in Memphis, TN at 11:45 PM.",gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",USPS: Reminder: You have a package waiting for pickup at the post office. Bring ID and tracking #9505510847293109482716.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",UPS: Out for Delivery: Your package is on vehicle #42. Track progress at https://ups.com/map/4829,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",Amazon: Delivered! Your package was left in the parcel locker. Code: 4921.,gemini-3.5-flash-lite
+"package delivery updates from USPS, UPS, FedEx or Amazon",FedEx: Your return label has been generated. Drop off your package at any FedEx Office location.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Your PeakFit verification code is 482910. Do not share this code with anyone.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Amazon: Use 938-124 to complete your sign-in. This code expires in 10 minutes.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,MetroBank Alert: Your secure login code is 7392. Valid for 5 mins.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,"Your Uber verification code is 5529. If you didn't request this, please secure your account.",gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Discord Security Code: 810452. Never share this code.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,[Netflix] Your temporary access code is 2841.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Google: 492018 is your verification code.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Spotify login code: 629-041. Do not reply to this message.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Your Apple ID verification code is 883012. Do not share it with anyone.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,PayPal: Your security code is 194829. It expires in 10 minutes. Do not reply.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Steam Support: Your Guard code is P7W4M.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Twitter security code: 391054.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Your Lyft verification code is 8291. Enter this in the app to proceed.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Microsoft account security code: 602849.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Your one-time passcode for Chase Online is 581902. Valid for 10 minutes.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Snapchat Verification Code: 739-102.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Your Airbnb verification code is 4921.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Target: Enter code 839201 to verify your phone number.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Your Roblox security code is 501-928.,gemini-3.5-flash-lite
+one-time verification or login codes from apps and websites,Bank of America: Your authentication code is 9182.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Friendly reminder: You have an appointment with Dr. Henderson tomorrow at 10:15 AM. Reply C to confirm or call 555-234-8900 to reschedule.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders","Smile Dental Care: Please remember your hygiene visit on Thursday, Oct 12th at 2:00 PM. Call (555) 871-3421 if you need to make changes.",gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Apex Physical Therapy appointment alert: Your next session is scheduled for Friday at 8:00 AM. Tap to confirm: https://apxpt.appoint/m/492k,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Your appointment with Valley Dermatology is coming up on 11/04 at 3:30 PM. Reply YES to confirm or NO to cancel.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders","Metro Eye Care: Don't forget your annual eye exam on Monday, Nov 6 at 11:00 AM. Questions? Call 555-901-2233.",gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Oak Street Medical reminds you of your check-up on 10/18/2023 at 9:00 AM. Please arrive 15 minutes early.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Your massage therapy appointment at Serenity Spa is tomorrow at 4:30 PM. Manage booking: https://serenity.bk/t81,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders","Pinecrest Pediatrics: Reminder for baby Leo's 9-month checkup on Wed Oct 25 @ 1:15 PM. Reply 1 to confirm, 2 to reschedule.",gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Cardiology Associates: You are scheduled for an echocardiogram on 10/14 at 10:00 AM. Call 555-432-1111 to reschedule.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders","Capital Orthopedics: Please confirm your follow-up visit for Tuesday, 10/17 at 2:30 PM by replying CONFIRM.",gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Beacon Hill Dental: Reminder! You are due for a cleaning on Oct 20th at 10:00 AM. Link to reschedule: http://bit.ly/bh-dent,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Northside Chiropractic appointment reminder for Thursday @ 4:00 PM. Reply STOP to opt out of texts.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Advanced Imaging: Your MRI is scheduled for October 30th at 7:30 AM. Pre-reg info: https://advimg.co/r/99,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders","Gateway Allergy Clinic: Allergy shot appointment on Friday, 10/13 between 2PM and 4PM. See you then!",gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Horizon Mental Health: Reminder of your telehealth session tomorrow at 1:00 PM. Join here: https://zoom.us/j/example,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders","Women's Health Partners: Annual exam reminder for Monday, Nov 13 at 9:30 AM. Call (555) 332-9876 to change time.",gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",St. Jude Urgent Care: Follow-up appointment booked for Oct 22 at 11:30 AM. Reply C to confirm attendance.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Cascade Foot & Ankle: Your podiatry appointment is set for next Tuesday at 3:00 PM. Questions? Call 555-789-0012.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Riverside ENT: You have an appointment with Dr. Vance on Nov 2 at 1:45 PM. Please bring your insurance card.,gemini-3.5-flash-lite
+"doctor, dentist or other appointment reminders",Complete Wellness Chiropractic: Reminder: Adjustment on Oct 19 at 5:15 PM. Reply YES to confirm.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,CVS Pharmacy: Your prescription for LISINOPRIL is ready for pickup at store #4212 by 10/24. Reply STOP to opt out.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Walgreens Rx: Good news! Refill #3 of ATORVASTATIN is filled and ready. Pickup at 123 Main St. Questions? Call (555) 382-9100.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Walmart Pharmacy: Reminder: Your METFORMIN HCl is due for a refill. Tap here to refill now: rx.walmart.com/refill/9921,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Rite Aid Pharmacy: Rx #8472910 is ready at the counter. Please pick up by Friday. Reply C to confirm or text STOP to quit.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,"Kroger Prescription: Hi Sarah, your flu shot and prescription are ready at the pharmacy drive-thru. More info: kroger.com/rx",gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Costco Pharmacy: Your prescription order is ready for pickup at the Costco Pharmacy. Warehouse membership not required for pickup.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Publix Pharmacy: Reminder: Time to refill your AMPICILLIN. Call us at (555) 742-5522 or visit publix.com/rx to order.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Express Scripts: Your 90-day supply of SERTRALINE has shipped and is on the way. Track your package: es.co/tr/88412,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Wegmans Pharmacy: Prescription ready! You can pick up your order at the Wegmans Pharmacy counter today until 9 PM.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Safeway Pharmacy: Friendly reminder from Safeway: Your OMEPRAZOLE is ready. Please bring your ID and insurance card.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,H-E-B Pharmacy: Your prescription is ready at your preferred H-E-B Pharmacy. Text REPLY to hold for 3 more days.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,CVS Specialty: Your specialty medication shipment is scheduled for delivery tomorrow. Signature required. Questions? 1-800-237-2767.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Meijer Pharmacy: Time to refill your child's AMOXICILLIN. Click here for quick refill: meijer.com/rxrefill,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Target Optical & Pharmacy: Rx update: Your prescription is ready for pickup. Skip the line and use our drive-thru lane.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,GoodRx Care Alert: Your prescription discount is active at your local pharmacy. Show this text at checkout to save 45%.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Walgreens: Your monthly auto-refill for MONTELUKAST is being processed. We will text when it is ready for pickup.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Albertsons Pharmacy: Reminder: You have 1 prescription waiting at Albertsons. Store hours: Mon-Fri 9am-7pm. Call (555) 891-2300.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Giant Pharmacy: Your prescription for HYDROCHLOROTHIAZIDE is ready. Reply 1 to keep on file or 2 to cancel.,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,Winn-Dixie Pharmacy: Prescription ready! Save time and pay online before you arrive: winndixie.com/pharmacy/pay,gemini-3.5-flash-lite
+pharmacy prescription ready or refill reminders,"Caremark: We noticed it's time to refill your maintenance medication. To avoid a gap in therapy, please order today at caremark.com",gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Your Verizon Wireless auto-pay of $84.50 was processed successfully on 10/12. View receipt: vzw.com/pay/rec982,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",City Power & Water: Your bill of $112.45 is due on 11/05. Pay now to avoid disconnection: cpw-pay.net/bill,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",AT&T Notice: Your monthly statement is ready. Amount due: $65.00 by Oct 28. Pay at att.com/quickpay,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations","Reminder: Comcast Xfinity auto-payment of $79.99 is scheduled for tomorrow, Oct 15. Manage settings at xfinity.com/myaccount",gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Duke Energy alert: Your latest statement of $143.20 is available. Due date is Nov 12. Pay at duke-energy.com/portal,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Spectrum Billing: Payment of $74.99 received with thanks. Your next bill will be generated on 11/01.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",T-Mobile AutoPay confirmation: We successfully charged your card $70.00 today. Thanks for being a customer!,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Your PG&E statement for $215.80 is now due. Please remit payment by 10/30 at pge.com/myrecords to prevent late fees.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",ConEd: Your bill of $98.12 is due on 11/03. Pay securely online at coned.com/paynow or call 1-800-752-6633.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Verizon Fios: Action required. Your auto-pay failed. Please update your payment method for the $89.99 balance at vzw.com/fiospay,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Sprint/T-Mobile update: Your eBill of $55.00 is ready to view. Auto-pay will debit on 11/04.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Water Dept Notice: Account #4492 balance of $45.00 is due by November 1st. Pay online: citywater.gov/pay,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Cox Communications: Your monthly bill of $105.00 is ready. Avoid late fees by paying before 11/09 at cox.com/pay,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",State Waste Services: We received your payment of $60.00 on 10/14. Your next billing date is January 14.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",CenturyLink: Your statement of $50.00 is ready for review. Auto-pay is set for 10/28. centurylink.com/pay,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Waste Management: Your quarterly service fee of $75.00 is due on 11/15. Pay quickly at wm.com/bill,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Metro by T-Mobile: Your service payment of $40.00 is due on Oct 25. Dial *99 from your phone to pay instantly.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",AEP Ohio: Your new bill of $132.65 is ready. Due date: November 8. Pay at aepohioweb.com/bill,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations",Thanks for your payment! AT&T received your $85.00 payment on 10/14. Confirmation #992381.,gemini-3.5-flash-lite
+"utility, phone or internet bill reminders and payment confirmations","National Grid: Your latest bill is $142.10, due on 11/02. Pay online at ngrid.com/pay or call 1-800-322-3223.",gemini-3.5-flash-lite
+"flight, train or hotel booking updates",United Airlines: Your flight UA1426 from SFO to ORD on 11/14 is delayed. New departure time is 4:45 PM. Track status: united.com/t/U1426,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Marriott Hotels: Reminder of your upcoming stay at the Chicago Marriott Downtown starting tomorrow. Check-in is at 3 PM. Manage reservation: marriott.com/res/8921,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Amtrak: Your Northeast Regional train 172 to Boston has been cancelled due to weather. Rebook free at amtrak.com/restore or call 1-800-872-7245.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Delta Air Lines: Gate change! Flight DL89 to Atlanta now departs from Gate B22. Boarding starts at 6:15 PM. Details: dl.com/f/89,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Hilton Honors: We are holding your room at the Hampton Inn Seattle until midnight. Questions? Call the front desk directly at 206-555-0143.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",American Airlines: Boarding for flight AA2311 to Miami is now underway at Gate D12. Have your boarding pass ready.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates","Southwest Airlines: Flight WN410 to Denver is on time. You are in boarding group B, position 34. Check in again for your return: swavacations.com",gemini-3.5-flash-lite
+"flight, train or hotel booking updates",JetBlue: Your seat has been changed to 14A for your flight JFK to LAX on Nov 22. View your updated pass: jblue.co/bp14,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Hyatt Hotels: Thank you for booking with Hyatt Regency. Your confirmation code is HY78942. View your itinerary at hyatt.com/my-trips,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Greyhound: Bus #4120 to Philadelphia departs in 30 minutes from Bay 4. Please have your ticket and ID ready for boarding.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Alaska Airlines: Your upgrade to First Class on flight AS332 has cleared! View your new seat 2C at alaskaair.com/u/AS332,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Holiday Inn Express: Your room is ready! Access your digital key for room 412 via the IHG One Rewards app. Enjoy your stay in Austin.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Spirit Airlines: Heads up! Flight NK902 to Las Vegas is now boarding ahead of schedule at Gate E4. Don't be left behind.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Enterprise Rent-A-Car: Your hotel-linked rental car at Orlando Airport is confirmed for pickup on Dec 3. Modify at enterprise.com,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",LIRR: Train 654 to Penn Station is delayed approx 10 mins due to signal congestion ahead. Listen for station announcements.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates","The Ritz-Carlton: Dear Mr. Davis, your suite is prepared for your arrival on Friday. Concierge contact: ritzcarlton.com/concierge",gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Frontier Airlines: Last call for flight F9 1102 to Orlando. Doors close in 10 minutes at Gate C3. Hurry to the gate.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Airbnb: Reminder: Check-in at the Cozy Mountain Cabin in Aspen is this Friday at 4:00 PM. Host lockbox code: 4892. Details: airbnb.com/trips,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",Baggage Alert: Delta flight DL455 baggage is now arriving at Carousel 4 in Minneapolis-St. Paul International Airport.,gemini-3.5-flash-lite
+"flight, train or hotel booking updates",IHG Hotels: We hope you enjoyed your stay at InterContinental Boston. View your final folio/receipt at ihg.com/receipts,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",PayPal: You got $45.00 USD from Sarah Jenkins for dinner last night. View details: https://paypal.com/activity/18923,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Zelle: John Smith sent you $120.00. The funds are now available in your Chase checking account. Questions? Call 1-877-935-9933.,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","Venmo: Alex paid you $15.00 for ""concert tickets"". https://venmo.com/u/tx/49821",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Cash App: Received $350.00 from Marcus Brody. Tap to view: https://cash.app/pay/99382,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","PayPal: Transfer of $1,250.00 from employer direct deposit completed successfully.",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","Venmo: Taylor deposited $22.50. Note: ""groceries"".",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Cash App: $75.00 added to your balance from Jessica Wu. Need help? Visit https://help.cash.app,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",PayPal: Payment received! $89.99 from eBay buyer. Shipment recommended within 3 days.,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","Zelle: BofA Alert - $300.00 received from David Miller. Available balance: $2,410.50.",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Venmo: Morgan sent you $10.00 (Thanks for the ride!). https://get.venmo.com/pay,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",PayPal: You received a payment of $14.50 from UberEats refund.,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","Cash App: 3 hours ago - Received $1,000.00 from Rental LLC.",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Zelle: US Bank confirms receipt of $65.00 from Rachel Green.,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","Venmo: Chris added $5.00 with note ""☕️"".",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",PayPal: Invoice #1042 paid in full. $450.00 deposited to your business account.,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received","Cash App: $12.00 received from Sam. Note: ""Spotify"".",gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Zelle: SunTrust: $210.00 transfer received from Michael Scott.,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",Venmo: Jordan sent you $100.00. Balance: $342.10. https://venmo.com/app,gemini-3.5-flash-lite
+"payment app notifications like Venmo, Zelle or PayPal money received",PayPal: Direct payment of $28.00 received from your Squarespace store.,gemini-3.5-flash-lite
+"school, university or workplace notices",HR Alert: Your W-2 form for tax year 2023 is now ready for download in the employee portal at https://hr.acme-corp.com/w2,gemini-3.5-flash-lite
+"school, university or workplace notices","University Registrar: Spring semester tuition payment of $4,550.00 is due by 11:59 PM on 01/15/2024. Pay online via student_hub.stateu.edu",gemini-3.5-flash-lite
+"school, university or workplace notices","Campus Safety: Severe weather warning. All evening classes at the downtown campus are canceled for today, 03/12. Check email for updates.",gemini-3.5-flash-lite
+"school, university or workplace notices",Facilities Dept: Scheduled maintenance will interrupt elevator service in Building B tomorrow from 8 AM to 12 PM. Contact facilities@metro-hospitals.org with questions.,gemini-3.5-flash-lite
+"school, university or workplace notices",IT Helpdesk: Your network password expires in 3 days. Please update it immediately at https://passwordreset.techfirm.net to avoid lockout.,gemini-3.5-flash-lite
+"school, university or workplace notices","Payroll Notice: Direct deposit of $1,842.50 has been processed for pay period ending 04/30. View your stub at https://pay.globex-logistics.com",gemini-3.5-flash-lite
+"school, university or workplace notices",Library Services: Reminder: 2 items are due back at the Main Library tomorrow by closing. Renew online at https://library.columbia-univ.edu/myaccount,gemini-3.5-flash-lite
+"school, university or workplace notices",Benefits Admin: Open Enrollment for your 2024 health plans ends this Friday at 5 PM EST. Make your selections at https://benefits.apex-finance.com,gemini-3.5-flash-lite
+"school, university or workplace notices",High School Attendance: John was marked absent in Period 3 today. Please call the main office at 555-839-2001 if this is an error.,gemini-3.5-flash-lite
+"school, university or workplace notices",Office Manager: Please complete the mandatory annual safety training module by 05/20. Access the course via the intranet homepage.,gemini-3.5-flash-lite
+"school, university or workplace notices",University Housing: Room selection for upperclassmen starts on 04/05 at 10:00 AM. Your designated time slot has been emailed to your student address.,gemini-3.5-flash-lite
+"school, university or workplace notices",Parking Services: Your parking permit application for the Fall semester has been approved. Pick up your physical tag at Parking Lot C booth.,gemini-3.5-flash-lite
+"school, university or workplace notices",School District 4: Bus 14 is running approximately 20 minutes behind schedule this afternoon due to traffic congestion on Route 9.,gemini-3.5-flash-lite
+"school, university or workplace notices",Campus Dining: Your declining balance meal plan has dropped below $25.00. Reload funds instantly at https://dining.midwest-tech.edu/reload,gemini-3.5-flash-lite
+"school, university or workplace notices",Human Resources: Thank you for submitting your onboarding documents. Your first day orientation begins Monday at 9:00 AM in Conference Room 4B.,gemini-3.5-flash-lite
+"school, university or workplace notices",Graduate School: Your thesis defense has been scheduled for 05/14 at 2:00 PM in Hall 302. Committee members have been notified via calendar invite.,gemini-3.5-flash-lite
+"school, university or workplace notices",Employee Health: Annual flu shots are available at the onsite clinic tomorrow from 9 AM to 3 PM. No appointment necessary; bring your ID badge.,gemini-3.5-flash-lite
+"school, university or workplace notices",Registrar's Office: Final grades for the Fall term have been posted to your student portal. Access your unofficial transcript at https://grades.evergreen.edu,gemini-3.5-flash-lite
+"school, university or workplace notices",Building Security: Access badge deactivation notice. Please return your temporary visitor badge to the security desk before leaving the premises.,gemini-3.5-flash-lite
+"school, university or workplace notices",Workplace Giving: Our annual United Way charity drive kicks off today! Pledge your support or sign up for payroll deduction at https://giving.summit-corp.org,gemini-3.5-flash-lite

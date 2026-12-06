@@ -26,8 +26,14 @@ by simple disguise tricks like "upd@te" or "cl1ck".
 5. Build the database (saved to data/processed/scam_texts.db):
    python src/build_database.py
 
-6. Clean the data (creates the clean_messages table):
+6. Clean the data and make the train/test split:
    python src/clean_data.py
+   python src/make_splits.py
+
+7. Build the test sets (disguised scams + legit alerts):
+   python src/make_disguised.py
+   python src/make_legit_alerts.py
+   (legit_alerts.csv is already in the repo, so this won't call Gemini again)
 
 ## Project structure
 
