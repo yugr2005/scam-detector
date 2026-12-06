@@ -26,6 +26,9 @@ by simple disguise tricks like "upd@te" or "cl1ck".
 5. Build the database (saved to data/processed/scam_texts.db):
    python src/build_database.py
 
+6. Clean the data (creates the clean_messages table):
+   python src/clean_data.py
+
 ## Project structure
 
 - data/raw/ – original datasets (downloaded by our script, not uploaded to GitHub)
