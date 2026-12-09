@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS
+from scipy.stats import chi2_contingency, mannwhitneyu
 
 DB_PATH = "data/processed/scam_texts.db"
 FIG_DIR = "reports/figures"
@@ -172,6 +173,52 @@ def plot_top_words(df):
     plt.close(fig)
     print("saved 4_top_words.png")
 
+def stats_tests(df):
+    # are the differences in our charts real, or could they be random chance?
+    old = df[df["group"] == "Old spam (2012)"]
+    modern = df[df["group"] == "Modern scams (2017-23)"]
+    legit = df[df["group"] == "Legit (2012)"]
+    rows = []
+
+    # 1. chi-square: does each feature depend on old vs modern scam?
+    for name, pattern in FEATURES.items():
+        has_old = old["clean_text"].str.lower().str.contains(pattern, regex=True)
+        has_modern = modern["clean_text"].str.lower().str.contains(pattern, regex=True)
+        # 2x2 table: rows = old / modern, columns = has it / doesn't
+        table = [[has_old.sum(), (~has_old).sum()],
+                 [has_modern.sum(), (~has_modern).sum()]]
+        chi2, p, _, _ = chi2_contingency(table)
+        phi = np.sqrt(chi2 / (len(old) + len(modern)))   # effect size, 0 = none, 1 = huge
+        rows.append({
+            "test": "chi-square (old spam vs modern scams)",
+            "what": name,
+            "other_group": f"{has_old.mean() * 100:.1f}%",
+            "modern_scams": f"{has_modern.mean() * 100:.1f}%",
+            "p_value": p,
+            "effect_size": round(phi, 3),
+        })
+
+    # 2. mann-whitney: are modern scams longer? (length is skewed, so no t-test)
+    for other_name, other in [("Legit (2012)", legit), ("Old spam (2012)", old)]:
+        u, p = mannwhitneyu(other["n_words"], modern["n_words"])
+        # chance that a random modern scam is longer than a random message from the other group
+        chance_longer = 1 - u / (len(other) * len(modern))
+        rows.append({
+            "test": f"mann-whitney ({other_name} vs modern scams)",
+            "what": "message length (words)",
+            "other_group": f"median {other['n_words'].median():.0f}",   # median of the other group
+            "modern_scams": f"median {modern['n_words'].median():.0f}",
+            "p_value": p,
+            "effect_size": f"{chance_longer:.0%} chance modern is longer",
+        })
+
+    results = pd.DataFrame(rows)
+    pd.set_option("display.width", 200)
+    print("\n===== statistical tests =====")
+    print(results.to_string(index=False, formatters={"p_value": "{:.1e}".format}))
+    results.to_csv("reports/results_stats.csv", index=False)
+    print("saved reports/results_stats.csv")
+
 if __name__ == "__main__":
     df = load_train()
     print_summary(df)
@@ -179,3 +226,4 @@ if __name__ == "__main__":
     plot_lengths(df)
     plot_whats_inside(df)
     plot_top_words(df)
+    stats_tests(df)
