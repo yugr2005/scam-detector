@@ -1,0 +1,9 @@
+features,model,accuracy,balanced_acc,macro_f1
+B: tfidf words,Majority baseline,0.622,0.25,0.192
+B: tfidf words,Naive Bayes,0.871,0.753,0.821
+B: tfidf words,Logistic Regression,0.93,0.923,0.91
+B: tfidf words,Decision Tree,0.868,0.827,0.824
+C: tfidf characters,Majority baseline,0.622,0.25,0.192
+C: tfidf characters,Naive Bayes,0.856,0.725,0.786
+C: tfidf characters,Logistic Regression,0.931,0.933,0.914
+C: tfidf characters,Decision Tree,0.871,0.828,0.826

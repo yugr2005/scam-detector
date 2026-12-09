@@ -20,6 +20,7 @@ STEPS = [
     "src/fix_attempts.py",       # 12. attempts to reduce false alarms
     "src/stress_tests.py",       # 13. disguise attacks
     "src/ablation.py",           # 14. masking on vs off
+    "src/scam_types.py",         # 15. scam type classifier
 ]
 
 start = time.time()
