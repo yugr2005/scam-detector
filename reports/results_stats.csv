@@ -1,9 +1,7 @@
-test,what,old_spam,modern_scams,p_value,effect_size
+test,what,other_group,modern_scams,p_value,effect_size
 chi-square (old spam vs modern scams),Has a link,17.7%,43.4%,1.4651782419807962e-29,0.1
 chi-square (old spam vs modern scams),Has a phone number,60.3%,15.6%,1.1302233546855164e-145,0.227
 chi-square (old spam vs modern scams),Mentions money,36.1%,17.8%,1.3014002863948113e-24,0.09
 chi-square (old spam vs modern scams),Prize words,46.0%,9.6%,2.723798308187258e-141,0.223
 chi-square (old spam vs modern scams),Account/security words,5.0%,45.8%,2.259437444029251e-71,0.158
 chi-square (old spam vs modern scams),Urgency words,9.3%,27.0%,2.1403729311865723e-18,0.077
-mann-whitney (Legit (2012) vs modern scams),message length (words),median 11,median 22,0.0,78% chance modern is longer
-mann-whitney (Old spam (2012) vs modern scams),message length (words),median 28,median 22,7.555680326123585e-44,32% chance modern is longer

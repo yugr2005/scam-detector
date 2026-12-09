@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS
-from scipy.stats import chi2_contingency, mannwhitneyu
+from scipy.stats import chi2_contingency
 
 DB_PATH = "data/processed/scam_texts.db"
 FIG_DIR = "reports/figures"
@@ -180,7 +180,7 @@ def stats_tests(df):
     legit = df[df["group"] == "Legit (2012)"]
     rows = []
 
-    # 1. chi-square: does each feature depend on old vs modern scam?
+        # chi-square test: are the differences in chart 3 real, or could they be random chance?
     for name, pattern in FEATURES.items():
         has_old = old["clean_text"].str.lower().str.contains(pattern, regex=True)
         has_modern = modern["clean_text"].str.lower().str.contains(pattern, regex=True)
@@ -192,24 +192,10 @@ def stats_tests(df):
         rows.append({
             "test": "chi-square (old spam vs modern scams)",
             "what": name,
-            "other_group": f"{has_old.mean() * 100:.1f}%",
+            "old_spam": f"{has_old.mean() * 100:.1f}%",
             "modern_scams": f"{has_modern.mean() * 100:.1f}%",
             "p_value": p,
             "effect_size": round(phi, 3),
-        })
-
-    # 2. mann-whitney: are modern scams longer? (length is skewed, so no t-test)
-    for other_name, other in [("Legit (2012)", legit), ("Old spam (2012)", old)]:
-        u, p = mannwhitneyu(other["n_words"], modern["n_words"])
-        # chance that a random modern scam is longer than a random message from the other group
-        chance_longer = 1 - u / (len(other) * len(modern))
-        rows.append({
-            "test": f"mann-whitney ({other_name} vs modern scams)",
-            "what": "message length (words)",
-            "other_group": f"median {other['n_words'].median():.0f}",   # median of the other group
-            "modern_scams": f"median {modern['n_words'].median():.0f}",
-            "p_value": p,
-            "effect_size": f"{chance_longer:.0%} chance modern is longer",
         })
 
     results = pd.DataFrame(rows)
