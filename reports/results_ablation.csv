@@ -1,0 +1,3 @@
+version,cv_balanced_acc,modern_caught,modern_caught_no_tags,legit_2012_flagged,legit_alerts_flagged
+raw (no masking),0.975,0.966,0.925,0.022,0.905
+masked (ours),0.968,0.957,0.941,0.033,0.98

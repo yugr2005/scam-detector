@@ -19,6 +19,7 @@ STEPS = [
     "src/error_analysis.py",     # 11. why the model flags legit alerts
     "src/fix_attempts.py",       # 12. attempts to reduce false alarms
     "src/stress_tests.py",       # 13. disguise attacks
+    "src/ablation.py",           # 14. masking on vs off
 ]
 
 start = time.time()
