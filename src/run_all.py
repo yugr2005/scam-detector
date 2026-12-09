@@ -17,6 +17,8 @@ STEPS = [
     "src/train_models.py",       # 9. experiment 2: 5-fold cross-validation comparison
     "src/evaluate_models.py",    # 10. test set + legit alerts
     "src/error_analysis.py",     # 11. why the model flags legit alerts
+    "src/fix_attempts.py",       # 12. attempts to reduce false alarms
+    "src/stress_tests.py",       # 13. disguise attacks
 ]
 
 start = time.time()
