@@ -1,19 +1,22 @@
-# data handling
-pandas
-numpy
+# tested with python 3.12
 
-# machine learning
-scikit-learn
+# data handling
+pandas==3.1.2
+numpy==2.5.5
+
+# machine learning + statistics
+scikit-learn==1.9.1
+scipy==1.18.1
 
 # charts
-matplotlib
+matplotlib==3.11.2
 
 # downloading the datasets
-requests
+requests==2.34.2
 
-# gemini api (for generating legit test messages) + reading the .env file
-google-genai
-python-dotenv
+# gemini api (only used to generate legit_alerts.csv, which is already saved) + reading .env
+google-genai==3.0.0
+python-dotenv==1.2.4
 
 # web app
-streamlit
+streamlit==1.68.0

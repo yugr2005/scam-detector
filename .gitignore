@@ -4,8 +4,9 @@ venv/
 # secrets - our API key lives here, never upload this
 .env
 
-# raw datasets - downloaded by our script, too big / not ours to re-upload
-data/raw/
+# raw datasets are included in the repo (both CC BY 4.0, under 10 MB) so the project
+# runs even if the original links go down; only skip the downloaded zip
+data/raw/*.zip
 
 # generated database - rebuilt by running our pipeline
 data/processed/*.db
