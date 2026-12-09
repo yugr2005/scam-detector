@@ -17,6 +17,3 @@ requests==2.34.2
 # gemini api (only used to generate legit_alerts.csv, which is already saved) + reading .env
 google-genai==3.0.0
 python-dotenv==1.2.4
-
-# web app
-streamlit==1.68.0
