@@ -29,5 +29,5 @@ if __name__ == "__main__":
 
     df.to_sql("clean_messages", conn, if_exists="replace", index=False)
 
-    print(df.groupby(["source", "label", "split"]).size().to_string())
+    print(df.groupby(["source", "label", "split"]).size().reset_index(name="count").to_string(index=False))
     conn.close()

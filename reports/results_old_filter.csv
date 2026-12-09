@@ -1,4 +1,4 @@
 model,accuracy,precision,recall,f1,modern_scams_caught,legit_alerts_flagged
 Majority baseline,0.879,0.0,0.0,0.0,0.0,0.0
-Naive Bayes,0.964,1.0,0.702,0.825,0.059,0.116
-Logistic Regression,0.982,0.907,0.944,0.925,0.617,0.809
+Naive Bayes,0.962,1.0,0.685,0.813,0.052,0.09
+Logistic Regression,0.977,0.873,0.944,0.907,0.61,0.764

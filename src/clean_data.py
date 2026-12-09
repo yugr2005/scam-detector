@@ -2,6 +2,7 @@
 # run from the main project folder: python src/clean_data.py
 
 import re
+import html
 import sqlite3
 import pandas as pd
 
@@ -11,7 +12,7 @@ DB_PATH = "data/processed/scam_texts.db"
 def show_counts(df, step):
     # print how many messages we have per source after each cleaning step
     print(f"\nafter {step}: {len(df)} messages")
-    print(df.groupby(["source", "label"]).size().to_string())
+    print(df.groupby(["source", "label"]).size().reset_index(name="count").to_string(index=False))
 
 # tags in the IMC data that hid some kind of number (bank numbers, IDs, etc.)
 NUMBER_TAGS = r"<(US_DRIVER_LICENSE|US_BANK_NUMBER|UK_NHS|US_SSN|CREDIT_CARD|US_PASSPORT|US_ITIN|MEDICAL_LICENSE|IP_ADDRESS|CRYPTO)>"
@@ -21,8 +22,13 @@ def mask_text(text):
     # makes links / emails / phones / numbers look the same in both datasets,
     # so the model can't tell which dataset a message came from just by its formatting
 
+    # 0. uci stores its own placeholders as html codes (&lt;#&gt; means <#>),
+    #    error analysis showed the model learned "lt gt" = legit, so decode them first
+    text = html.unescape(text)
+    text = re.sub(r"<(?:#|DECIMAL|TIME)>", " NUM ", text)   # uci's hidden numbers/times
+
     # 1. emails first (otherwise "gmail.com" inside an email would get caught as a link)
-    text = re.sub(r"<EMAIL_ADDRESS>|\S+@\S+\.\w+", " EMAIL ", text)
+    text = re.sub(r"<EMAIL_ADDRESS>|<EMAIL>|\S+@\S+\.\w+", " EMAIL ", text)
 
     # 2. links: imc's <URL> tag, http(s) links, www links, and bare ones like bit.ly/abc
     text = re.sub(r"<URL>|https?://\S+|www\.\S+", " URL ", text, flags=re.IGNORECASE)

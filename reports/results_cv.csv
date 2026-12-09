@@ -1,21 +1,21 @@
 features,model,accuracy,balanced_acc,precision,recall,f1,f1_std
 A: word counts,Majority baseline,0.78,0.5,0.78,1.0,0.877,0.0
-A: word counts,Naive Bayes,0.957,0.953,0.984,0.96,0.972,0.001
-A: word counts,Logistic Regression,0.967,0.97,0.993,0.965,0.979,0.001
-A: word counts,Decision Tree,0.936,0.911,0.962,0.956,0.959,0.002
+A: word counts,Naive Bayes,0.955,0.95,0.983,0.959,0.971,0.001
+A: word counts,Logistic Regression,0.965,0.969,0.993,0.963,0.978,0.002
+A: word counts,Decision Tree,0.935,0.908,0.961,0.955,0.958,0.002
 B: tfidf words,Majority baseline,0.78,0.5,0.78,1.0,0.877,0.0
-B: tfidf words,Naive Bayes,0.953,0.911,0.955,0.986,0.97,0.002
-B: tfidf words,Logistic Regression,0.967,0.971,0.994,0.964,0.979,0.002
-B: tfidf words,Decision Tree,0.933,0.911,0.964,0.95,0.957,0.003
+B: tfidf words,Naive Bayes,0.95,0.904,0.952,0.985,0.968,0.002
+B: tfidf words,Logistic Regression,0.965,0.968,0.993,0.962,0.977,0.002
+B: tfidf words,Decision Tree,0.931,0.91,0.964,0.948,0.956,0.003
 C: tfidf characters,Majority baseline,0.78,0.5,0.78,1.0,0.877,0.0
-C: tfidf characters,Naive Bayes,0.958,0.925,0.963,0.984,0.974,0.003
-C: tfidf characters,Logistic Regression,0.967,0.974,0.996,0.962,0.979,0.002
-C: tfidf characters,Decision Tree,0.933,0.904,0.958,0.955,0.957,0.002
+C: tfidf characters,Naive Bayes,0.956,0.92,0.961,0.984,0.972,0.003
+C: tfidf characters,Logistic Regression,0.965,0.971,0.995,0.959,0.977,0.001
+C: tfidf characters,Decision Tree,0.934,0.907,0.96,0.955,0.957,0.002
 D: handmade (EDA),Majority baseline,0.78,0.5,0.78,1.0,0.877,0.0
-D: handmade (EDA),Naive Bayes,0.764,0.5,0.78,0.971,0.865,0.001
-D: handmade (EDA),Logistic Regression,0.869,0.898,0.984,0.846,0.91,0.003
-D: handmade (EDA),Decision Tree,0.892,0.852,0.938,0.923,0.93,0.001
+D: handmade (EDA),Naive Bayes,0.76,0.499,0.78,0.965,0.863,0.002
+D: handmade (EDA),Logistic Regression,0.867,0.896,0.983,0.845,0.909,0.004
+D: handmade (EDA),Decision Tree,0.89,0.85,0.937,0.921,0.929,0.002
 E: tfidf words + handmade,Majority baseline,0.78,0.5,0.78,1.0,0.877,0.0
-E: tfidf words + handmade,Naive Bayes,0.953,0.913,0.957,0.985,0.971,0.002
-E: tfidf words + handmade,Logistic Regression,0.953,0.963,0.994,0.945,0.969,0.002
-E: tfidf words + handmade,Decision Tree,0.942,0.924,0.97,0.955,0.962,0.003
+E: tfidf words + handmade,Naive Bayes,0.95,0.905,0.953,0.985,0.968,0.002
+E: tfidf words + handmade,Logistic Regression,0.951,0.961,0.994,0.944,0.968,0.002
+E: tfidf words + handmade,Decision Tree,0.941,0.923,0.969,0.954,0.962,0.001

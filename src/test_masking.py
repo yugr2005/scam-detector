@@ -10,6 +10,7 @@ examples = [
     "Email me at john.smith@gmail.com when you get home",
     "Your card <US_BANK_NUMBER> was charged $500.00, if not you click http://bit.ly/abc123",
     "Dear SBI user, update your PAN card at sbi-kyc.com/login or call <PHONE_NUMBER>",
+    "Does not operate after  &lt;#&gt;  or what, see &lt;URL&gt; &amp; call me",
 ]
 
 for msg in examples:

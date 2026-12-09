@@ -1,6 +1,6 @@
 model,balanced_acc,legit_2012_flagged,modern_scams_caught,old_spam_caught,legit_alerts_flagged
-Naive Bayes + A,0.955,0.046,0.961,0.855,0.95
-Logistic Regression + B,0.966,0.027,0.958,0.96,0.99
-Logistic Regression + C,0.969,0.021,0.96,0.944,0.975
-Decision Tree + A,0.899,0.155,0.953,0.944,0.96
-Logistic Regression + D,0.884,0.067,0.835,0.863,0.734
+Naive Bayes + A,0.951,0.053,0.96,0.839,0.945
+Logistic Regression + B,0.961,0.033,0.957,0.935,0.98
+Logistic Regression + C,0.967,0.024,0.958,0.944,0.965
+Decision Tree + A,0.897,0.155,0.95,0.935,0.96
+Logistic Regression + D,0.882,0.072,0.835,0.863,0.734
