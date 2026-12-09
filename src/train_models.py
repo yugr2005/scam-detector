@@ -118,6 +118,7 @@ if __name__ == "__main__":
                 "model": model_name,
                 "accuracy": scores["test_accuracy"].mean(),
                 "balanced_acc": scores["test_balanced_accuracy"].mean(),
+                "balanced_acc_std": scores["test_balanced_accuracy"].std(),   # how much it varied between folds
                 "precision": scores["test_precision"].mean(),
                 "recall": scores["test_recall"].mean(),
                 "f1": scores["test_f1"].mean(),
