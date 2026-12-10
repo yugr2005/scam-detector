@@ -34,12 +34,14 @@ def handmade_features(texts):
     out = pd.DataFrame()
 
     for name, pattern in PATTERNS.items():
-        out[name] = lower.str.contains(pattern, regex=True).astype(int)  
+        out[name] = lower.str.contains(pattern, regex = True).astype(int)  
 
     out["n_words"] = texts.str.split().str.len()
-    letters = texts.str.count(r"[A-Za-z]").clip(lower=1)
+    letters = texts.str.count(r"[A-Za-z]").clip(lower = 1)
+
     out["caps_ratio"] = texts.str.count(r"[A-Z]") / letters
     out["exclamations"] = texts.str.count("!")
+
     return out.values
 
 def load_train():
@@ -51,12 +53,12 @@ def load_train():
 # ways to turn text into numbers (we make a NEW one each time, so nothing is shared between runs)
 def make_features(name):
     if name == "A: word counts":
-        return CountVectorizer(min_df=2)
+        return CountVectorizer(min_df = 2)
     if name == "B: tfidf words":
-        return TfidfVectorizer(ngram_range=(1, 2), min_df=2)
+        return TfidfVectorizer(ngram_range = (1, 2), min_df = 2)
     if name == "C: tfidf characters":
         # pieces of 3-5 characters inside each word, keep the 50k most common
-        return TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, max_features=50000)
+        return TfidfVectorizer(analyzer = "char_wb", ngram_range = (3, 5), min_df = 2, max_features = 50000)
 
     if name == "D: handmade (EDA)":
         # our 11 numbers, then scale them all to 0-1
@@ -72,13 +74,13 @@ def make_features(name):
 
 def make_model(name):
     if name == "Majority baseline":
-        return DummyClassifier(strategy="most_frequent")
+        return DummyClassifier(strategy = "most_frequent")
     if name == "Naive Bayes":
         return MultinomialNB()
     if name == "Logistic Regression":
-        return LogisticRegression(max_iter=1000, class_weight="balanced")
+        return LogisticRegression(max_iter = 1000, class_weight = "balanced")
     if name == "Decision Tree":
-        return DecisionTreeClassifier(class_weight="balanced", random_state=42)
+        return DecisionTreeClassifier(class_weight = "balanced", random_state = 42)
 
 
 FEATURES = ["A: word counts", "B: tfidf words", "C: tfidf characters",
@@ -90,7 +92,7 @@ if __name__ == "__main__":
     train = load_train()
     print(f"training messages: {len(train)} ({train['label'].mean():.0%} scam)\n")
 
-    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    folds = StratifiedKFold(n_splits=5, shuffle = True, random_state = 42)
 
     results = []
     for feat in FEATURES:
@@ -119,6 +121,6 @@ if __name__ == "__main__":
 
     results = pd.DataFrame(results).round(3)
     print("\n 5-fold cross-validation on the training set ")
-    print(results.to_string(index=False))
-    results.to_csv("reports/results_cv.csv", index=False)
+    print(results.to_string(index = False))
+    results.to_csv("reports/results_cv.csv", index = False)
     print("\nsaved reports/results_cv.csv")

@@ -15,15 +15,15 @@ if __name__ == "__main__":
 
     train_df, test_df = train_test_split(
         df,
-        test_size=0.2,       # 20% for testing
-        stratify=groups,
-        random_state=42,  
+        test_size = 0.2,       # 20% for testing
+        stratify = groups,
+        random_state = 42,  
     )
 
     df["split"] = "train"
     df.loc[test_df.index, "split"] = "test"
 
-    df.to_sql("clean_messages", conn, if_exists="replace", index=False)
+    df.to_sql("clean_messages", conn, if_exists = "replace", index = False)
 
-    print(df.groupby(["source", "label", "split"]).size().reset_index(name="count").to_string(index=False))
+    print(df.groupby(["source", "label", "split"]).size().reset_index(name = "count").to_string(index = False))
     conn.close()

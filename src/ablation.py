@@ -21,6 +21,7 @@ def prepare(texts, masked):
     return texts
 
 if __name__ == "__main__":
+
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql("SELECT text, clean_text, label, source, split FROM clean_messages", conn)
     alerts = pd.read_sql("SELECT text FROM legit_alerts", conn)
@@ -31,14 +32,14 @@ if __name__ == "__main__":
     modern = test[test["source"] == "imc_2025"]
     legit_2012 = test[test["label"] == 0]
 
-    has_tag = modern["text"].str.contains(r"<[A-Z_]+>", regex=True).mean()
+    has_tag = modern["text"].str.contains(r"<[A-Z_]+>", regex = True).mean()
     print(f"modern test scams with at least one IMC tag: {has_tag:.0%}")
 
-    folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    folds = StratifiedKFold(n_splits = 5, shuffle = True, random_state = 42)
     results = []
     for name, masked in [("raw (no masking)", False), ("masked (ours)", True)]:
         X_train = prepare(train["text"], masked)
-        cv = cross_val_score(build_pipeline("B: tfidf words", "Logistic Regression"), X_train, train["label"], cv=folds, scoring="balanced_accuracy")
+        cv = cross_val_score(build_pipeline("B: tfidf words", "Logistic Regression"), X_train, train["label"], cv = folds, scoring = "balanced_accuracy")
 
         pipe = build_pipeline("B: tfidf words", "Logistic Regression")
         pipe.fit(X_train, train["label"])
@@ -52,11 +53,11 @@ if __name__ == "__main__":
             "legit_alerts_flagged": pipe.predict(prepare(alerts["text"], masked)).mean(),
         })
 
-        weights = pd.Series(pipe.named_steps["model"].coef_[0], index=pipe.named_steps["features"].get_feature_names_out())
+        weights = pd.Series(pipe.named_steps["model"].coef_[0], index = pipe.named_steps["features"].get_feature_names_out())
         print(f"\ntop scam words, {name}: {list(weights.sort_values().tail(8)[::-1].index)}")
 
     results = pd.DataFrame(results).round(3)
     print("\n ablation: masking on vs off (Logistic Regression + B) ")
-    print(results.to_string(index=False))
-    results.to_csv("reports/results_ablation.csv", index=False)
+    print(results.to_string(index = False))
+    results.to_csv("reports/results_ablation.csv", index = False)
     print("\nsaved reports/results_ablation.csv")

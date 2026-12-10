@@ -25,7 +25,7 @@ def load_data():
 def get_scores(y_true, y_pred):
     return {
         "accuracy": accuracy_score(y_true, y_pred),
-        "precision": precision_score(y_true, y_pred, zero_division=0),
+        "precision": precision_score(y_true, y_pred, zero_division = 0),
         "recall": recall_score(y_true, y_pred),
         "f1": f1_score(y_true, y_pred),
     }
@@ -50,7 +50,7 @@ if __name__ == "__main__":
         "Majority baseline": DummyClassifier(strategy="most_frequent"),
         "Naive Bayes": MultinomialNB(),
         # class_weight="balanced": spam is only ~12% of the data, so giving it more weight
-        "Logistic Regression": LogisticRegression(max_iter=1000, class_weight="balanced"),
+        "Logistic Regression": LogisticRegression(max_iter = 1000, class_weight = "balanced"),
     }
 
     results = []

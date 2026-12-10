@@ -19,7 +19,7 @@ def download_file(url, save_path):
         return
 
     print(f"downloading {url} ...")
-    response = requests.get(url, timeout=60)
+    response = requests.get(url, timeout = 60)
 
     # stopping the script with an error if the website said something went wrong
     response.raise_for_status()
@@ -51,7 +51,7 @@ def get_imc_data():
     download_file(IMC_URL, data_path)
 
 if __name__ == "__main__":
-    os.makedirs(RAW_DIR, exist_ok=True)
+    os.makedirs(RAW_DIR, exist_ok = True)
 
     print("UCI SMS Spam Collection")
     get_uci_data()
