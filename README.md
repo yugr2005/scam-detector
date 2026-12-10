@@ -66,8 +66,7 @@ as long as the database has been built first (steps 1–6 below).
 
 **About the Gemini API:** we used Google Gemini once to generate 199 realistic legit text messages for
 testing. They are saved in `data/processed/legit_alerts.csv`, and `make_legit_alerts.py` just loads
-that file when it exists, so the API is never called. Only `src/check_gemini.py` (our debugging tool)
-needs a key, and you don't need to run it.
+that file when it exists, so the API is never called.
 
 ## What each script does
 
@@ -90,7 +89,6 @@ needs a key, and you don't need to run it.
 | 15 | `scam_types.py` | Multi-class scam type classifier + confusion matrix | figure 7, `results_scam_types_*.csv` |
 | – | `run_all.py` | Runs steps 1–15 in order | |
 | – | `test_masking.py` | Prints our masking function on a few examples (a quick check) | |
-| – | `check_gemini.py` | Tests which Gemini models respond (needs an API key, optional) | |
 
 ## Project structure
 

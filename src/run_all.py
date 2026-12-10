@@ -1,5 +1,4 @@
 # runs the whole project in the right order with one command
-# run from the main project folder: python src/run_all.py
 
 import subprocess
 import sys
@@ -12,7 +11,7 @@ STEPS = [
     "src/make_splits.py",        # 4. 80/20 train/test split
     "src/make_disguised.py",     # 5. disguised scam test set
     "src/make_legit_alerts.py",  # 6. legit alert test set (uses the saved csv, no API key needed)
-    "src/eda.py",                # 7. charts
+    "src/eda.py",                # 7. EDA charts + chi-square test
     "src/old_filter.py",         # 8. experiment 1: filter trained on 2012 data only
     "src/train_models.py",       # 9. experiment 2: 5-fold cross-validation comparison
     "src/evaluate_models.py",    # 10. test set + legit alerts

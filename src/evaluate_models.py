@@ -1,12 +1,10 @@
 # trains our shortlisted models on the FULL training set (once),
 # then tests them on the test set (broken down by group) and on the legit alerts
-# run from the main project folder: python src/evaluate_models.py
 
 import sqlite3
 import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import balanced_accuracy_score
-
 from clean_data import mask_text
 from train_models import make_features, make_model
 
@@ -21,17 +19,14 @@ SHORTLIST = [
     ("D: handmade (EDA)", "Logistic Regression"),
 ]
 
-
 def load_all():
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql("SELECT clean_text, label, source, split FROM clean_messages", conn)
     alerts = pd.read_sql("SELECT text FROM legit_alerts", conn)
     conn.close()
 
-    # legit alerts are raw text, clean them exactly like the training data
     alerts["clean_text"] = alerts["text"].apply(mask_text)
     return df[df["split"] == "train"], df[df["split"] == "test"], alerts
-
 
 def build_pipeline(feat, model_name):
     return Pipeline([
@@ -39,12 +34,10 @@ def build_pipeline(feat, model_name):
         ("model", make_model(model_name)),
     ])
 
-
 if __name__ == "__main__":
     train, test, alerts = load_all()
     print(f"train: {len(train)}, test: {len(test)}, legit alerts: {len(alerts)}")
 
-    # the groups inside the test set (True/False masks)
     legit_2012 = (test["label"] == 0).values
     old_spam = ((test["source"] == "uci_2012") & (test["label"] == 1)).values
     modern = (test["source"] == "imc_2025").values
@@ -68,7 +61,7 @@ if __name__ == "__main__":
         print(f"done: {model_name} + {feat}")
 
     results = pd.DataFrame(results).round(3)
-    print("\n===== test set + legit alerts =====")
+    print("\n test set + legit alerts ")
     print(results.to_string(index=False))
     results.to_csv("reports/results_test.csv", index=False)
     print("\nsaved reports/results_test.csv")

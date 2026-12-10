@@ -1,5 +1,4 @@
 # reads raw_messages, cleans it, and saves clean_messages
-# run from the main project folder: python src/clean_data.py
 
 import re
 import html
@@ -8,15 +7,13 @@ import pandas as pd
 
 DB_PATH = "data/processed/scam_texts.db"
 
+# tags in the IMC data that hid some kind of number (bank numbers, IDs, etc.)
+NUMBER_TAGS = r"<(US_DRIVER_LICENSE|US_BANK_NUMBER|UK_NHS|US_SSN|CREDIT_CARD|US_PASSPORT|US_ITIN|MEDICAL_LICENSE|IP_ADDRESS|CRYPTO)>"
 
 def show_counts(df, step):
     # print how many messages we have per source after each cleaning step
     print(f"\nafter {step}: {len(df)} messages")
     print(df.groupby(["source", "label"]).size().reset_index(name="count").to_string(index=False))
-
-# tags in the IMC data that hid some kind of number (bank numbers, IDs, etc.)
-NUMBER_TAGS = r"<(US_DRIVER_LICENSE|US_BANK_NUMBER|UK_NHS|US_SSN|CREDIT_CARD|US_PASSPORT|US_ITIN|MEDICAL_LICENSE|IP_ADDRESS|CRYPTO)>"
-
 
 def mask_text(text):
     # makes links / emails / phones / numbers look the same in both datasets,
@@ -25,7 +22,7 @@ def mask_text(text):
     # 0. uci stores its own placeholders as html codes (&lt;#&gt; means <#>),
     #    error analysis showed the model learned "lt gt" = legit, so decode them first
     text = html.unescape(text)
-    text = re.sub(r"<(?:#|DECIMAL|TIME)>", " NUM ", text)   # uci's hidden numbers/times
+    text = re.sub(r"<(#|DECIMAL|TIME)>", " NUM ", text)   # uci's hidden numbers/times
 
     # 1. emails first (otherwise "gmail.com" inside an email would get caught as a link)
     text = re.sub(r"<EMAIL_ADDRESS>|<EMAIL>|\S+@\S+\.\w+", " EMAIL ", text)
@@ -51,11 +48,9 @@ def mask_text(text):
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
-
 if __name__ == "__main__":
     conn = sqlite3.connect(DB_PATH)
 
-    # read the whole raw table into pandas
     df = pd.read_sql("SELECT * FROM raw_messages", conn)
     show_counts(df, "loading")
 
@@ -77,24 +72,13 @@ if __name__ == "__main__":
     df = df[df["clean_text"] != ""]
     show_counts(df, "masking")
 
-    # 5. remove duplicates again: many scams were the same message with a
-    #    different link or number, after masking they are identical
+    # 5. remove duplicates again: many scams were the same message with a different link or number, after masking they are identical
     df = df.drop_duplicates(subset=["source", "clean_text"])
     show_counts(df, "removing duplicates after masking")
 
-    # 6. same clean text with different labels would confuse the model -> drop them
-    labels_per_text = df.groupby("clean_text")["label"].nunique()
-    conflicts = labels_per_text[labels_per_text > 1].index
-    print(f"\nmessages with conflicting labels: {len(conflicts)}")
-    df = df[~df["clean_text"].isin(conflicts)]
-
-    # 7. same message in both datasets -> keep just one copy
-    df = df.drop_duplicates(subset=["clean_text"])
-    show_counts(df, "removing duplicates across datasets")
-
-    # 8. save to the database as a new table
+    # 6. save to the database as a new table
     df = df.rename(columns={"id": "raw_id"})
-    df = df[["raw_id", "text", "clean_text", "label", "source", "era", "scam_type", "report_date"]]
+    df = df[["raw_id", "text", "clean_text", "label", "source", "era", "scam_type"]]
     df.to_sql("clean_messages", conn, if_exists="replace", index=False)
     print(f"\nsaved {len(df)} messages to clean_messages")
 

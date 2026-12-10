@@ -1,7 +1,6 @@
 # uses gemini to write realistic LEGIT automated texts (bank alerts, deliveries, codes...)
 # we only use these for TESTING false alarms, never for training
 # saves to data/processed/legit_alerts.csv (committed to git so our test set never changes)
-# run from the main project folder: python src/make_legit_alerts.py
 
 import os
 import re
@@ -29,10 +28,7 @@ CATEGORIES = [
     "school, university or workplace notices",
 ]
 
-
 def ask_gemini(client, prompt, max_rounds=3):
-    # each round, try every model in order; return the first one that answers
-    # if all of them are busy, wait and do another round
     for round_num in range(1, max_rounds + 1):
         for model in MODELS:
             try:
@@ -78,13 +74,12 @@ if __name__ == "__main__":
             print(f"  done with {model_used}")
             for msg in parse_lines(text):
                 rows.append({"category": category, "text": msg, "model": model_used})
-            time.sleep(15)  # free tier only allows a few requests per minute
+            time.sleep(15)  
 
         alerts = pd.DataFrame(rows).drop_duplicates(subset=["text"])
         alerts.to_csv(CSV_PATH, index=False)
         print(f"saved {len(alerts)} alerts to {CSV_PATH}")
 
-    # also put them in the database next to everything else
     conn = sqlite3.connect(DB_PATH)
     alerts.to_sql("legit_alerts", conn, if_exists="replace", index=False)
     conn.close()
