@@ -1,11 +1,9 @@
 # experiment 2: train modern detectors on the combined training data
 # (2012 legit + 2012 spam + modern scams) and compare
-# 3 algorithms x several feature strategies using 5-fold cross-validation
-# run from the main project folder: python src/train_models.py
+# 3 algorithms x 5 feature strategies (+ a majority baseline) using 5-fold cross-validation
 
 import sqlite3
 import pandas as pd
-from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.dummy import DummyClassifier
 from sklearn.naive_bayes import MultinomialNB
@@ -29,29 +27,26 @@ PATTERNS = {
     "urgency_words": r"\b(?:urgent|immediately|expire[sd]?|suspended|blocked|locked)\b",
 }
 
-
 def handmade_features(texts):
-    # turns each message into 11 numbers based on what we found in the EDA
+    # turning each message into 11 numbers based on what we found in the EDA
     texts = pd.Series(texts)
     lower = texts.str.lower()
     out = pd.DataFrame()
 
     for name, pattern in PATTERNS.items():
-        out[name] = lower.str.contains(pattern, regex=True).astype(int)   # 1 = yes, 0 = no
+        out[name] = lower.str.contains(pattern, regex=True).astype(int)  
 
     out["n_words"] = texts.str.split().str.len()
-    letters = texts.str.count(r"[A-Za-z]").clip(lower=1)    # clip so we never divide by 0
+    letters = texts.str.count(r"[A-Za-z]").clip(lower=1)
     out["caps_ratio"] = texts.str.count(r"[A-Z]") / letters
     out["exclamations"] = texts.str.count("!")
     return out.values
-
 
 def load_train():
     conn = sqlite3.connect(DB_PATH)
     df = pd.read_sql("SELECT clean_text, label FROM clean_messages WHERE split = 'train'", conn)
     conn.close()
     return df
-
 
 # ways to turn text into numbers (we make a NEW one each time, so nothing is shared between runs)
 def make_features(name):
@@ -64,18 +59,16 @@ def make_features(name):
         return TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=2, max_features=50000)
 
     if name == "D: handmade (EDA)":
-    # our 11 numbers, then scale them all to 0-1
+        # our 11 numbers, then scale them all to 0-1
         return Pipeline([
             ("handmade", FunctionTransformer(handmade_features)),
             ("scale", MinMaxScaler()),
         ])
     if name == "E: tfidf words + handmade":
-        # B and D side by side (their columns glued together)
         return FeatureUnion([
             ("words", TfidfVectorizer(ngram_range=(1, 2), min_df=2)),
             ("handmade", make_features("D: handmade (EDA)")),
         ])
-
 
 def make_model(name):
     if name == "Majority baseline":
@@ -97,14 +90,12 @@ if __name__ == "__main__":
     train = load_train()
     print(f"training messages: {len(train)} ({train['label'].mean():.0%} scam)\n")
 
-    # 5 folds, each keeps the same scam/legit ratio; shuffle with a fixed seed
     folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
     results = []
     for feat in FEATURES:
         for model_name in MODELS:
-            # pipeline = vectorizer + model, so in every fold the vectorizer only
-            # learns from that fold's training part (no leakage)
+            # pipeline = vectorizer + model, so in every fold the vectorizer only learns from that fold's training part
             pipe = Pipeline([
                 ("features", make_features(feat)),
                 ("model", make_model(model_name)),
@@ -118,17 +109,16 @@ if __name__ == "__main__":
                 "model": model_name,
                 "accuracy": scores["test_accuracy"].mean(),
                 "balanced_acc": scores["test_balanced_accuracy"].mean(),
-                "balanced_acc_std": scores["test_balanced_accuracy"].std(),   # how much it varied between folds
+                "balanced_acc_std": scores["test_balanced_accuracy"].std(),  
                 "precision": scores["test_precision"].mean(),
                 "recall": scores["test_recall"].mean(),
-                "f1": scores["test_f1"].mean(),
-                "f1_std": scores["test_f1"].std(),   # how much f1 changed between folds
+                "f1": scores["test_f1"].mean(), 
             }
             results.append(row)
             print(f"done: {feat:26} | {model_name:20} | f1 = {row['f1']:.3f} | balanced acc = {row['balanced_acc']:.3f}")
 
     results = pd.DataFrame(results).round(3)
-    print("\n===== 5-fold cross-validation on the training set =====")
+    print("\n 5-fold cross-validation on the training set ")
     print(results.to_string(index=False))
     results.to_csv("reports/results_cv.csv", index=False)
     print("\nsaved reports/results_cv.csv")
