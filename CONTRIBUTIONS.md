@@ -20,6 +20,6 @@ Yug Patel (yp517) and Raj Patel (rap378)
 | Disguise attack tests | Yug |
 | Masking ablation | Yug |
 | Scam type classifier | Raj |
-| run_all.py, README and experiment log | Both |
+| run_all.py and README | Both |
 | Final report | Both |
 | Video | Both |
