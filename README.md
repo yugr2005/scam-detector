@@ -31,7 +31,9 @@ on realistic legit alerts and disguised scams. We also built a classifier for th
   n-grams (95.4% -> 86.6%) the most, which was the opposite of what we expected. A simple cleanup
   step that maps look-alikes back to normal letters fully restores performance.
 - **Our masking step mattered.** Without it, the model scored higher but was relying on the
-  dataset's privacy tags (`<DATE_TIME>`, `<NAMED_ENTITY>`), which real scams don't have.
+  dataset's privacy tags (`<DATE_TIME>`, `<NAMED_ENTITY>`), which real scams don't have. On scams
+  with the tags removed, the masked model caught more (94.1% vs 92.5%). The cost is a few more
+  false alarms, since numbers become a scam signal.
 - **Scam type classifier:** Logistic Regression reaches macro F1 0.922 on 4 types; most mistakes are
   banking scams predicted as government/telecom, often because the categories overlap.
 
@@ -39,7 +41,7 @@ Everything we tried, including what didn't work, is in [`reports/experiment_log.
 
 ## How to run it
 
-Tested on macOS with Python 3.12. **No API key is needed** (see the note below).
+Tested on macOS with Python 3.12.
 
 ```bash
 # 1. clone the repo and go into it
@@ -53,7 +55,7 @@ source venv/bin/activate          # on Windows: venv\Scripts\activate
 # 3. install the exact library versions we used
 pip install -r requirements.txt
 
-# 4. run the whole project (takes about 5-6 minutes on a laptop)
+# 4. run the whole project (takes about 4 minutes on a laptop)
 python src/run_all.py
 ```
 
@@ -72,9 +74,9 @@ that file when it exists, so the API is never called.
 
 | # | Script | What it does | Output |
 |---|---|---|---|
-| 1 | `download_data.py` | Downloads both datasets (skips files that already exist; they are already in the repo) | `data/raw/` |
+| 1 | `download_data.py` | Downloads both datasets (skips files that already exist, they are already in the repo) | `data/raw/` |
 | 2 | `build_database.py` | Loads both datasets into one SQLite table | `raw_messages` table |
-| 3 | `clean_data.py` | English only, removes duplicates, regex masking of links/phones/emails/numbers, conflict check | `clean_messages` table |
+| 3 | `clean_data.py` | English only, removes duplicates, regex masking of links/phones/emails/numbers | `clean_messages` table |
 | 4 | `make_splits.py` | Stratified 80/20 train/test split, saved in the database | `split` column |
 | 5 | `make_disguised.py` | 500 test scams disguised with digit and Cyrillic look-alikes + the cleanup function | `disguised_scams` table |
 | 6 | `make_legit_alerts.py` | Loads the 199 saved legit alerts into the database | `legit_alerts` table |
@@ -88,7 +90,7 @@ that file when it exists, so the API is never called.
 | 14 | `ablation.py` | Same model with and without our masking step | `results_ablation.csv` |
 | 15 | `scam_types.py` | Multi-class scam type classifier + confusion matrix | figure 7, `results_scam_types_*.csv` |
 | – | `run_all.py` | Runs steps 1–15 in order | |
-| – | `test_masking.py` | Prints our masking function on a few examples (a quick check) | |
+| – | `test_masking.py` | Prints our masking function on a few examples | |
 
 ## Project structure
 
