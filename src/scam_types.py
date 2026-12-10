@@ -21,27 +21,27 @@ def load_types():
 
 def plot_confusion(y_true, y_pred):
     # rows = true type, columns = predicted type, each row shown as % (adds up to 100)
-    matrix = confusion_matrix(y_true, y_pred, labels=TYPES)
-    percent = matrix / matrix.sum(axis=1, keepdims=True) * 100
+    matrix = confusion_matrix(y_true, y_pred, labels = TYPES)
+    percent = matrix / matrix.sum(axis = 1, keepdims = True) * 100
 
-    fig, ax = plt.subplots(figsize=(6.5, 5.5))
-    ax.imshow(percent, cmap="Blues", vmin=0, vmax=100)
+    fig, ax = plt.subplots(figsize = (6.5, 5.5))
+    ax.imshow(percent, cmap = "Blues", vmin = 0, vmax = 100)
 
     for i in range(len(TYPES)):
         for j in range(len(TYPES)):
             color = "white" if percent[i, j] > 60 else "black"
-            ax.text(j, i, f"{percent[i, j]:.0f}%\n({matrix[i, j]})", ha="center", va="center",
-                    color=color, fontsize=10)
+            ax.text(j, i, f"{percent[i, j]:.0f}%\n({matrix[i, j]})", ha = "center", va = "center", color = color, fontsize = 10)
 
     ax.set_xticks(range(len(TYPES)))
-    ax.set_xticklabels(TYPES, fontsize=10)
+    ax.set_xticklabels(TYPES, fontsize = 10)
     ax.set_yticks(range(len(TYPES)))
-    ax.set_yticklabels(TYPES, fontsize=10)
+    ax.set_yticklabels(TYPES, fontsize = 10)
     ax.set_xlabel("Predicted type")
     ax.set_ylabel("True type")
-    ax.set_title("Scam type confusion matrix\n(test set, % of each true type)", fontsize=12, fontweight="bold")
+    ax.set_title("Scam type confusion matrix\n(test set, % of each true type)", fontsize = 12, fontweight = "bold")
+    
     plt.tight_layout()
-    fig.savefig(f"{FIG_DIR}/7_scam_type_confusion.png", dpi=150)
+    fig.savefig(f"{FIG_DIR}/7_scam_type_confusion.png", dpi = 150)
     plt.close(fig)
     print("saved 7_scam_type_confusion.png")
 

@@ -24,14 +24,15 @@ def create_table(conn):
     conn.commit()
     print("created empty table: raw_messages")
 
+
 def load_uci(conn):
 
     uci = pd.read_csv(
         "data/raw/SMSSpamCollection",
-        sep="\t",
-        header=None,
-        names=["spam_or_ham", "text"],
-        quoting=csv.QUOTE_NONE,
+        sep = "\t",
+        header = None,
+        names = ["spam_or_ham", "text"],
+        quoting = csv.QUOTE_NONE,
     )
 
     # spam -> 1, ham -> 0 (for model training)
@@ -42,11 +43,11 @@ def load_uci(conn):
     uci["scam_type"] = None
     uci = uci.drop(columns=["spam_or_ham"])
 
-    uci.to_sql("raw_messages", conn, if_exists="append", index=False)
+    uci.to_sql("raw_messages", conn, if_exists = "append", index = False)
     print(f"loaded {len(uci)} UCI messages")
 
 def load_imc(conn):
-    imc = pd.read_csv("data/raw/imc25_smishing.csv", encoding_errors="replace")
+    imc = pd.read_csv("data/raw/imc25_smishing.csv", encoding_errors = "replace")
 
     # dropping any rows with no message
     before = len(imc)
@@ -63,7 +64,7 @@ def load_imc(conn):
         "scam_type": imc["scam_type"],
     })
 
-    imc_table.to_sql("raw_messages", conn, if_exists="append", index=False)
+    imc_table.to_sql("raw_messages", conn, if_exists = "append", index = False)
     print(f"loaded {len(imc_table)} IMC messages")
 
 if __name__ == "__main__":

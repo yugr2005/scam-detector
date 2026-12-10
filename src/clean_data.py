@@ -10,10 +10,11 @@ DB_PATH = "data/processed/scam_texts.db"
 # tags in the IMC data that hid some kind of number (bank numbers, IDs, etc.)
 NUMBER_TAGS = r"<(US_DRIVER_LICENSE|US_BANK_NUMBER|UK_NHS|US_SSN|CREDIT_CARD|US_PASSPORT|US_ITIN|MEDICAL_LICENSE|IP_ADDRESS|CRYPTO)>"
 
+
 def show_counts(df, step):
     # print how many messages we have per source after each cleaning step
     print(f"\nafter {step}: {len(df)} messages")
-    print(df.groupby(["source", "label"]).size().reset_index(name="count").to_string(index=False))
+    print(df.groupby(["source", "label"]).size().reset_index(name = "count").to_string(index = False))
 
 def mask_text(text):
     # makes links / emails / phones / numbers look the same in both datasets,
@@ -29,7 +30,7 @@ def mask_text(text):
 
     # 2. links: imc's <URL> tag, http(s) links, www links, and bare ones like bit.ly/abc
     text = re.sub(r"<URL>|https?://\S+|www\.\S+", " URL ", text, flags=re.IGNORECASE)
-    text = re.sub(r"\b[\w-]+\.(com|net|org|ly|co|uk|in|info|xyz|biz|me|io)\b\S*", " URL ", text, flags=re.IGNORECASE)
+    text = re.sub(r"\b[\w-]+\.(com|net|org|ly|co|uk|in|info|xyz|biz|me|io)\b\S*", " URL ", text, flags = re.IGNORECASE)
 
     # 3. phone numbers: imc's tag, or 9+ digits that can have spaces/dashes in between
     text = re.sub(r"<PHONE_NUMBER>|\+?\d[\d\s\-]{7,}\d", " PHONE ", text)
@@ -64,7 +65,7 @@ if __name__ == "__main__":
     show_counts(df, "removing empty messages")
 
     # 3. remove exact duplicate messages inside the same dataset
-    df = df.drop_duplicates(subset=["source", "text"])
+    df = df.drop_duplicates(subset = ["source", "text"])
     show_counts(df, "removing duplicates")
 
     # 4. mask links / emails / phones / numbers (new column, original text is kept)
@@ -73,13 +74,14 @@ if __name__ == "__main__":
     show_counts(df, "masking")
 
     # 5. remove duplicates again: many scams were the same message with a different link or number, after masking they are identical
-    df = df.drop_duplicates(subset=["source", "clean_text"])
+    df = df.drop_duplicates(subset = ["source", "clean_text"])
     show_counts(df, "removing duplicates after masking")
 
     # 6. save to the database as a new table
-    df = df.rename(columns={"id": "raw_id"})
+    df = df.rename(columns = {"id": "raw_id"})
     df = df[["raw_id", "text", "clean_text", "label", "source", "era", "scam_type"]]
-    df.to_sql("clean_messages", conn, if_exists="replace", index=False)
+    df.to_sql("clean_messages", conn, if_exists = "replace", index = False)
+    
     print(f"\nsaved {len(df)} messages to clean_messages")
 
     conn.close()

@@ -25,9 +25,10 @@ STEPS = [
 start = time.time()
 for step in STEPS:
     print(f"\n{'=' * 60}\nRUNNING {step}\n{'=' * 60}")
+    
     # sys.executable = the same python we're running now (so it uses our venv)
     result = subprocess.run([sys.executable, step])
-    if result.returncode != 0:
+    if(result.returncode != 0):
         print(f"\nSTOPPED: {step} failed, fix it and run again")
         sys.exit(1)
 

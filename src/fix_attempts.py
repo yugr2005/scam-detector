@@ -21,6 +21,7 @@ def make_row(fix, label, test, test_pred, alert_pred):
     # turns predictions (1 = flagged as scam) into one row of our results table
     legit_2012 = (test["label"] == 0).values
     modern = (test["source"] == "imc_2025").values
+
     return {
         "fix": fix,
         "model": label,
@@ -32,8 +33,8 @@ def make_row(fix, label, test, test_pred, alert_pred):
 
 def remove_tokens(texts):
     # fix 1: delete our masking tokens so the model can not use "has a link / phone / number"
-    texts = texts.str.replace(r"\b(?:URL|PHONE|NUM|EMAIL)\b", " ", regex=True)
-    return texts.str.replace(r"\s+", " ", regex=True).str.strip()
+    texts = texts.str.replace(r"\b(?:URL|PHONE|NUM|EMAIL)\b", " ", regex = True)
+    return texts.str.replace(r"\s+", " ", regex = True).str.strip()
 
 
 def add_alert_categories(feat, model_name, label, train, test, alerts, weight):
@@ -44,47 +45,50 @@ def add_alert_categories(feat, model_name, label, train, test, alerts, weight):
 
     alert_preds = []
     test_preds = []
+
     for i in range(2):
         extra = alerts[alerts["category"].isin(halves[i])]
         held_out = alerts[alerts["category"].isin(halves[1 - i])]
 
         X = pd.concat([train["clean_text"], extra["clean_text"]])
-        y = pd.concat([train["label"], pd.Series(0, index=extra.index)])
+        y = pd.concat([train["label"], pd.Series(0, index = extra.index)])
 
         # weight: each extra alert counts as `weight` normal messages (1 = normal)
         sample_weight = [1] * len(train) + [weight] * len(extra)
         pipe = build_pipeline(feat, model_name)
-        pipe.fit(X, y, model__sample_weight=sample_weight)
+        pipe.fit(X, y, model__sample_weight = sample_weight)
 
         alert_preds.append(pipe.predict(held_out["clean_text"]))
         test_preds.append(pipe.predict(test["clean_text"]))
 
-    test_pred = np.mean(test_preds, axis=0)  
+    test_pred = np.mean(test_preds, axis = 0)  
     return make_row(f"3. add other alert categories (weight {weight})", label, test,
                     test_pred, np.concatenate(alert_preds))
 
 def plot_tradeoff(curves):
     # one line per model: x = false alarms on legit alerts, y = modern scams caught
-    fig, ax = plt.subplots(figsize=(7.5, 5.5))
+    fig, ax = plt.subplots(figsize = (7.5, 5.5))
     colors = {"Logistic Regression + B": "#257de0", "Logistic Regression + C": "#f47230"}
+    
     for label, rows in curves.items():
         x = [r["legit_alerts_flagged"] * 100 for r in rows]
         y = [r["modern_scams_caught"] * 100 for r in rows]
+
         ax.plot(x, y, marker="o", linewidth=2, color=colors[label], label=label)
         offset = (5, 6) if label.endswith("C") else (5, -12) 
         for t, xi, yi in zip(THRESHOLDS, x, y):
             if t not in [0.6, 0.7]:   
-                ax.annotate(str(t), (xi, yi), textcoords="offset points", xytext=offset, fontsize=9)
+                ax.annotate(str(t), (xi, yi), textcoords = "offset points", xytext = offset, fontsize = 9)
 
     ax.set_xlabel("Legit alerts wrongly flagged (%)")
     ax.set_ylabel("Modern scams caught (%)")
-    ax.set_title("Threshold trade-off\n(stricter cutoff = fewer false alarms but more missed scams)",
-                 fontsize=12, fontweight="bold")
-    ax.grid(alpha=0.3)
-    ax.legend(frameon=False)
+    ax.set_title("Threshold trade-off\n(stricter cutoff = fewer false alarms but more missed scams)", fontsize = 12, fontweight = "bold")
+    ax.grid(alpha = 0.3)
+    ax.legend(frameon = False)
     ax.spines[["top", "right"]].set_visible(False)
+
     plt.tight_layout()
-    fig.savefig(f"{FIG_DIR}/6_threshold_tradeoff.png", dpi=150)
+    fig.savefig(f"{FIG_DIR}/6_threshold_tradeoff.png", dpi = 150)
     plt.close(fig)
     print("saved 6_threshold_tradeoff.png")
 
@@ -113,9 +117,7 @@ if __name__ == "__main__":
         # fix 1: remove URL / PHONE / NUM / EMAIL tokens everywhere (train AND test)
         pipe = build_pipeline(feat, model_name)
         pipe.fit(remove_tokens(train["clean_text"]), train["label"])
-        results.append(make_row("1. remove tokens", label, test,
-                                pipe.predict(remove_tokens(test["clean_text"])),
-                                pipe.predict(remove_tokens(alerts["clean_text"]))))
+        results.append(make_row("1. remove tokens", label, test, pipe.predict(remove_tokens(test["clean_text"])), pipe.predict(remove_tokens(alerts["clean_text"]))))
 
         # fix 3: add alert categories to training, with more and more weight
         for w in WEIGHTS:
@@ -127,6 +129,6 @@ if __name__ == "__main__":
 
     results = pd.DataFrame(results).round(3)
     print("\n fix attempts: ")
-    print(results.to_string(index=False))
-    results.to_csv("reports/results_fixes.csv", index=False)
+    print(results.to_string(index = False))
+    results.to_csv("reports/results_fixes.csv", index = False)
     print("\nsaved reports/results_fixes.csv")

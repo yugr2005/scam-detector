@@ -29,16 +29,18 @@ CATEGORIES = [
 ]
 
 def ask_gemini(client, prompt, max_rounds=3):
+
     for round_num in range(1, max_rounds + 1):
         for model in MODELS:
             try:
-                response = client.models.generate_content(model=model, contents=prompt)
+                response = client.models.generate_content(model = model, contents = prompt)
                 return response.text, model
             except Exception as e:
                 print(f"  {model} failed ({str(e)[:40]}...)")
         wait = 30 * round_num
         print(f"  all models busy, waiting {wait}s")
         time.sleep(wait)
+
     raise RuntimeError("all gemini models kept failing, try again later")
 
 
@@ -58,7 +60,7 @@ if __name__ == "__main__":
         alerts = pd.read_csv(CSV_PATH)
     else:
         load_dotenv()
-        client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+        client = genai.Client(api_key = os.getenv("GEMINI_API_KEY"))
 
         rows = []
         for category in CATEGORIES:
@@ -72,20 +74,22 @@ if __name__ == "__main__":
             )
             text, model_used = ask_gemini(client, prompt)
             print(f"  done with {model_used}")
+
             for msg in parse_lines(text):
                 rows.append({"category": category, "text": msg, "model": model_used})
             time.sleep(15)  
 
-        alerts = pd.DataFrame(rows).drop_duplicates(subset=["text"])
-        alerts.to_csv(CSV_PATH, index=False)
+        alerts = pd.DataFrame(rows).drop_duplicates(subset = ["text"])
+        alerts.to_csv(CSV_PATH, index = False)
         print(f"saved {len(alerts)} alerts to {CSV_PATH}")
 
     conn = sqlite3.connect(DB_PATH)
-    alerts.to_sql("legit_alerts", conn, if_exists="replace", index=False)
+    alerts.to_sql("legit_alerts", conn, if_exists = "replace", index = False)
     conn.close()
 
     print("\nmessages per category:")
     print(alerts["category"].value_counts().to_string())
     print("\n5 random examples:")
-    for msg in alerts["text"].sample(5, random_state=1):
+
+    for msg in alerts["text"].sample(5, random_state = 1):
         print("-", msg)

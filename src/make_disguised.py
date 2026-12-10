@@ -56,9 +56,10 @@ def cyrillic_text(text, rate):
     # rate = chance a normal (non-trigger) word gets disguised: 0.3 = partial, 1.0 = every word
     new_words = []
     for word in text.split(" "):
-        if word.isalpha() and len(word) >= 4:
-            if word.lower() in TRIGGER_WORDS or random.random() < rate:
+        if(word.isalpha() and len(word) >= 4):
+            if word.lower() in TRIGGER_WORDS or (random.random() < rate):
                 word = "".join(CYRILLIC.get(ch, ch) for ch in word)
+
         new_words.append(word)
     return " ".join(new_words)
 
@@ -72,6 +73,7 @@ def undo_disguise(text):
     # (so "cl1ck" is fixed but "$500" is not)
     reverse = {"@": "a", "0": "o", "3": "e", "1": "i", "$": "s"}
     pattern = r"(?<=[A-Za-z])[@031$]|[@031$](?=[A-Za-z])"
+    
     return re.sub(pattern, lambda m: reverse[m.group()], text)
 
 

@@ -62,6 +62,7 @@ if __name__ == "__main__":
 
     results = pd.DataFrame(results).round(3)
     print("\n test set + legit alerts ")
-    print(results.to_string(index=False))
-    results.to_csv("reports/results_test.csv", index=False)
+    print(results.to_string(index = False))
+    
+    results.to_csv("reports/results_test.csv", index=  False)
     print("\nsaved reports/results_test.csv")

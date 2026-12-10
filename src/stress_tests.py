@@ -24,8 +24,10 @@ def load_disguised():
 
 
 if __name__ == "__main__":
+
     train, test, alerts = load_all()
     disguised = load_disguised()
+    
     print(f"disguised scams: {len(disguised)}")
     print("example:", disguised["disguised_text"].iloc[0][:100])
     print("after mask_text:", mask_text(disguised["disguised_text"].iloc[0])[:100])
@@ -41,17 +43,22 @@ if __name__ == "__main__":
     attacks = {name: texts.apply(mask_text) for name, texts in attacks.items()}
 
     results = []
+
     for feat, model_name in MODELS:
+
         pipe = build_pipeline(feat, model_name)
         pipe.fit(train["clean_text"], train["label"])
         row = {"model": f"{model_name} + {feat[0]}"}
+
         for name, texts in attacks.items():
             row[name] = pipe.predict(texts).mean()   
+
         results.append(row)
         print(f"done: {model_name} + {feat}")
 
     results = pd.DataFrame(results).round(3)
     print("\n disguise attack (500 test scams): ")
-    print(results.to_string(index=False))
-    results.to_csv("reports/results_disguise.csv", index=False)
+    print(results.to_string(index = False))
+
+    results.to_csv("reports/results_disguise.csv", index = False)
     print("\nsaved reports/results_disguise.csv")
