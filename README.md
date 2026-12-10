@@ -37,7 +37,7 @@ on realistic legit alerts and disguised scams. We also built a classifier for th
 - **Scam type classifier:** Logistic Regression reaches macro F1 0.922 on 4 types; most mistakes are
   banking scams predicted as government/telecom, often because the categories overlap.
 
-Everything we tried, including what didn't work, is in [`reports/experiment_log.md`](reports/experiment_log.md).
+The full story of what we tried, including what didn't work, is in our final report.
 
 ## How to run it
 
@@ -102,8 +102,7 @@ scam-detector/
 ├── src/                  all Python scripts
 ├── reports/
 │   ├── figures/          charts used in the report
-│   ├── results_*.csv     every result table
-│   └── experiment_log.md everything we tried, what happened, what we did next
+│   └── results_*.csv     every result table
 ├── requirements.txt      exact library versions
 └── CONTRIBUTIONS.md      who did what
 ```
