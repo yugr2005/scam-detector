@@ -1,7 +1,6 @@
 # exploratory data analysis on the TRAINING set only (test set stays unseen)
 # prints summary stats and saves charts to reports/figures/
 
-import re
 import sqlite3
 import numpy as np
 import pandas as pd
@@ -36,7 +35,6 @@ SKIP_WORDS = list(ENGLISH_STOP_WORDS | {"url", "phone", "num", "email"})
 plt.rcParams["font.size"] = 11
 plt.rcParams["axes.titlesize"] = 13
 plt.rcParams["axes.titleweight"] = "bold"
-
 
 def finish_chart(fig, axes, filename):
     for ax in axes:
@@ -79,7 +77,7 @@ def plot_scam_types(df):
     for i, value in enumerate(counts.values):
         ax.text(value + 50, i, f"{value:,} ({value / total:.1%})", va="center", fontsize=9)
 
-    ax.set_xlim(0, counts.max() * 1.25)   # leave room on the right for the labels
+    ax.set_xlim(0, counts.max() * 1.25)   
     ax.grid(axis="x", alpha=0.3)
     ax.set_title("Modern scam texts by type (training set)")
     ax.set_xlabel("Number of messages")
@@ -114,7 +112,7 @@ def plot_whats_inside(df):
         df[name] = lower.str.contains(pattern, regex=True)
 
     pct = df.groupby("group")[list(FEATURES)].mean().loc[GROUPS] * 100
-    print("\n===== % of messages containing each feature =====")
+    print("\n % of messages containing each feature: ")
     print(pct.round(1).to_string())
 
     fig, ax = plt.subplots(figsize=(9, 6))
@@ -139,11 +137,20 @@ def plot_whats_inside(df):
     finish_chart(fig, [ax], "3_whats_inside.png")
 
 
+def top_words(texts, n=15):
+    # % of messages that contain each word (a word counts once per message)
+    vectorizer = CountVectorizer(binary=True, stop_words=SKIP_WORDS)
+    counts = vectorizer.fit_transform(texts)
+    pct = counts.mean(axis=0).A1 * 100   # .A1 turns the result into a normal 1D array
+    words = vectorizer.get_feature_names_out()
+    return pd.Series(pct, index=words).sort_values(ascending=False).head(n)
+
+
 def plot_top_words(df):
     groups = ["Old spam (2012)", "Modern scams (2017-23)"]
     fig, axes = plt.subplots(1, 2, figsize=(11, 5))
 
-    print("\n===== top words (% of messages containing the word) =====")
+    print("\n % of messages containing each word: ")
     for ax, g in zip(axes, groups):
         top = top_words(df[df["group"] == g]["clean_text"])
         print(f"\n{g}:")
