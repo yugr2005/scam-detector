@@ -41,15 +41,16 @@ The full story of what we tried, including what didn't work, is in our final rep
 
 ## How to run it
 
-Tested on macOS with Python 3.12.
+**Needs Python 3.12** (check with `python3 --version`). Older versions can not install the library
+versions in `requirements.txt`. No API key is needed (see the note below).
 
 ```bash
 # 1. clone the repo and go into it
 git clone https://github.com/yugr2005/scam-detector.git
 cd scam-detector
 
-# 2. create and activate a virtual environment
-python3 -m venv venv
+# 2. create and activate a virtual environment (with python 3.12)
+python3.12 -m venv venv
 source venv/bin/activate          # on Windows: venv\Scripts\activate
 
 # 3. install the exact library versions we used
