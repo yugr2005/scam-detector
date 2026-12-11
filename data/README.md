@@ -8,7 +8,7 @@ re-download them from the original sources.
 
 | File | Dataset | Source | License |
 |---|---|---|---|
-| `SMSSpamCollection` | UCI SMS Spam Collection (2012): 5,574 English texts labeled ham (legit) or spam | https://archive.ics.uci.edu/dataset/228/sms+spam+collection | CC BY 4.0 |
+| `SMSSpamCollection.tsv` | UCI SMS Spam Collection (2012): 5,574 English texts labeled ham (legit) or spam (we added .tsv to the original file name) | https://archive.ics.uci.edu/dataset/228/sms+spam+collection | CC BY 4.0 |
 | `imc25_smishing.csv` | Fishing for Smishing (IMC 2025): 33,869 user-reported scam texts with scam type labels (renamed from `final_dataset_output.csv`) | https://github.com/reportsmishing/Smishing-Dataset-IMC25 | CC BY 4.0 |
 
 Citations:

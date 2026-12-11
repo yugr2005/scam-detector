@@ -32,7 +32,7 @@ def download_file(url, save_path):
 
 def get_uci_data():
     zip_path = os.path.join(RAW_DIR, "sms_spam_collection.zip")
-    data_path = os.path.join(RAW_DIR, "SMSSpamCollection")
+    data_path = os.path.join(RAW_DIR, "SMSSpamCollection.tsv")   # .tsv because codebench needs a file extension
 
     if os.path.exists(data_path):
         print(f"already have {data_path}, skipping")
@@ -44,6 +44,7 @@ def get_uci_data():
     with zipfile.ZipFile(zip_path) as z:
         print("files inside the zip:", z.namelist())
         z.extract("SMSSpamCollection", RAW_DIR)
+    os.rename(os.path.join(RAW_DIR, "SMSSpamCollection"), data_path)   # give it the .tsv name
     print(f"extracted {data_path}")
 
 def get_imc_data():

@@ -28,7 +28,7 @@ def create_table(conn):
 def load_uci(conn):
 
     uci = pd.read_csv(
-        "data/raw/SMSSpamCollection",
+        "data/raw/SMSSpamCollection.tsv",
         sep = "\t",
         header = None,
         names = ["spam_or_ham", "text"],
