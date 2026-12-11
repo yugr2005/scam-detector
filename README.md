@@ -45,9 +45,11 @@ The full story of what we tried, including what didn't work, is in our final rep
 versions in `requirements.txt`. No API key is needed (see the note below).
 
 ```bash
-# 1. clone the repo and go into it
-git clone https://github.com/yugr2005/scam-detector.git
-cd scam-detector
+# 1. go into the project folder
+#    from CodeBench: the folder is called Data-Science-Final-Project
+cd Data-Science-Final-Project
+#    or from GitHub: git clone https://github.com/yugr2005/scam-detector.git
+#    and then: cd scam-detector
 
 # 2. create and activate a virtual environment (with python 3.12)
 python3.12 -m venv venv
